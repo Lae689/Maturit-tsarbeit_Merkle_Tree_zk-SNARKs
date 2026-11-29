@@ -24,17 +24,15 @@ Diese Implementation ist Teil einer Maturitätsarbeit zum Thema blockchainbasier
 ### 1. Circom-Compiler und snarkjs installieren (Circom, o. D.-b)
 
 ```bash
-# 1. Rust installieren (falls noch nicht vorhanden)
 curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
 
-# 2. Circom-Compiler installieren
 git clone https://github.com/iden3/circom.git
 cd circom
 cargo build --release
 cargo install --path circom
 
-# 3. Snarkjs installieren
 npm install -g snarkjs
+npm install circomlib circomlibjs snarkjs
 ```
 
 
