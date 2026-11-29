@@ -7,15 +7,15 @@ Diese Implementation ist Teil einer Maturitätsarbeit zum Thema blockchainbasier
 ## Verwendete Tools
 
 - Circom2 - arithmetischer Schaltkreis
-- SnarkJS - Erstellen und Verifikation des zk-SNARK-Beweises
-- Groth16 - verwendete Beweisverfahren
+- SnarkJS - Erstellung und Verifikation des zk-SNARK-Beweises
+- Groth16 - verwendetes Beweisverfahren
 
 
 ## Struktur
 
 - build_merkle_tree.js - Erstellt aus einer Wählerliste einen Merkle-Tree
 - circuit.circom - Arithmetischer Schaltkreis
-- create_proof.js - Erstellt zk-SNARK-Beweis
+- create_proof.js - Erstellt einen zk-SNARK-Beweis
 - verify.js - Verifiziert lokal
 
 
@@ -32,17 +32,23 @@ cargo build --release
 cargo install --path circom
 
 npm install -g snarkjs
+```
+
+### 2. Projekt herunterladen
+
+Alle Dateien von dieser GitHub-Seite herunterladen und im Projektordner den folgenden Befehl ausführen.
+
+```bash
 npm install circomlib circomlibjs snarkjs
 ```
 
-
-### 2. Schaltkreis kompilieren (Circom, o. D.-a)
+### 3. Schaltkreis kompilieren (Circom, o. D.-a)
 
 ```bash
 circom circuit.circom --r1cs --wasm --sym
 ```
 
-### 3. Trusted Setup (Circom, o. D.-c)
+### 4. Trusted Setup (Circom, o. D.-c)
 
 ```bash
 snarkjs powersoftau new bn128 12 pot12_0000.ptau
@@ -54,7 +60,7 @@ snarkjs zkey contribute circuit_0000.zkey circuit_0001.zkey --name="1st Contribu
 snarkjs zkey export verificationkey circuit_0001.zkey verification_key.json
 ```
 
-### 4. Merkle-Tree erstellen, Beweis generieren und verifizieren
+### 5. Merkle-Tree erstellen, Beweis generieren und verifizieren
 
 ```bash
 node build_merkle_tree.js
@@ -70,15 +76,15 @@ Die Implementierung ist bewusst vereinfacht und dient zur Veranschaulichung des 
 -	Der Sicherheitsfaktor wird weggelassen. Dadurch könnte man sich also für eine andere Person ausgeben.
 -	Es gibt keinen Identifier, da nach einer erfolgreichen Identifizierung keine weiteren Aktionen wie Stimmabgabe und Speicherung ausgeführt werden.
 -	Die Wahlinformationen sind nicht Teil der Implementation.
--	Der Beweis wird nicht auf einem Smart-Contract, sondern lokal mithilfe eines JavaScript-Skripts verifiziert.
+-	Der Beweis wird nicht auf einem Smart Contract, sondern lokal mithilfe eines JavaScript-Skripts verifiziert.
 
 
 ## Referenzen
 
-Circom. (o. D.-a). *Compiling circuits*. Circom 2 Documentation. Internet Archive.  Abgerufen am 21. September 2026, von  https://web.archive.org/web/20250920180853/https://docs.circom.io/getting-started/compiling-circuits/
+Circom. (o. D.-a). *Compiling circuits*. Circom 2 Documentation. Internet Archive. Abgerufen am 21. September 2026 von https://web.archive.org/web/20250920180853/https://docs.circom.io/getting-started/compiling-circuits/
 
-Circom. (o. D.-b). *Installation*. Circom 2 Documentation. Internet Archive.  Abgerufen am 21. September 2026, von  https://web.archive.org/web/20250903212359/https://docs.circom.io/getting-started/installation/
+Circom. (o. D.-b). *Installation*. Circom 2 Documentation. Internet Archive. Abgerufen am 21. September 2026 von https://web.archive.org/web/20250903212359/https://docs.circom.io/getting-started/installation/
 
-Circom. (o. D.-c). *Proving circuits*. Circom 2 Documentation. Internet Archive.  Abgerufen am 21. September 2026, von  https://web.archive.org/web/20250904081027/https://docs.circom.io/getting-started/proving-circuits/
+Circom. (o. D.-c). *Proving circuits*. Circom 2 Documentation. Internet Archive. Abgerufen am 21. September 2026 von https://web.archive.org/web/20250904081027/https://docs.circom.io/getting-started/proving-circuits/
 
 Tang, W., Yang, W., Tian, X., & Yuan, S. (2023). Distributed anonymous e-voting method based on smart contract authentication. *Electronics, 12*(9), Artikel 1968. https://doi.org/10.3390/electronics12091968
